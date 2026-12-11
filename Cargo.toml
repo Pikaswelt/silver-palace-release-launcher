@@ -1,0 +1,15 @@
+[package]
+name = "silver-palace-release-launcher"
+version = "1.0.0"
+edition = "2021"
+description = "Plays the Silver Palace intro fullscreen on the first PC boot after global release and launches Silver Palace (Standalone or Epic Games)."
+
+[[bin]]
+name = "silver-palace-launcher"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
