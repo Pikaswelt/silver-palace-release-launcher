@@ -58,7 +58,7 @@ namespace SilverPalaceReleaseLauncher
                     return 0;
                 case "--reset":
                     ResetTriggered();
-                    Console.WriteLine("Trigger-Status zurueckgesetzt.");
+                    Console.WriteLine("Trigger status reset.");
                     return 0;
                 case "--help":
                 case "-h":
@@ -78,7 +78,7 @@ namespace SilverPalaceReleaseLauncher
                     CmdStatus(true);
                     return 0;
                 default:
-                    Console.Error.WriteLine("Unbekannte Option: " + mode);
+                    Console.Error.WriteLine("Unknown option: " + mode);
                     PrintHelp();
                     return 1;
             }
@@ -217,18 +217,18 @@ namespace SilverPalaceReleaseLauncher
             DetectedLauncher launcher = DetectLauncher();
             if (launcher != null)
             {
-                Console.WriteLine("Starte Launcher: " + launcher.Describe());
+                Console.WriteLine("Launching: " + launcher.Describe());
                 try
                 {
                     launcher.Launch();
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine("Fehler beim Starten: " + ex.Message);
+                    Console.Error.WriteLine("Failed to launch: " + ex.Message);
                     if (isTest)
                     {
                         MessageBox.Show(
-                            "Fehler beim Starten von " + launcher.Label + ":\n" + ex.Message,
+                            "Failed to launch " + launcher.Label + ":\n" + ex.Message,
                             "Silver Palace Release Launcher",
                             MessageBoxButton.OK,
                             MessageBoxImage.Warning
@@ -238,8 +238,8 @@ namespace SilverPalaceReleaseLauncher
             }
             else
             {
-                string msg = "Kein Silver Palace Launcher und kein Epic Games Launcher gefunden.\n" +
-                             "Bitte installiere den Silver Palace Launcher (offizielle Website) oder Epic Games.";
+                string msg = "No Silver Palace Launcher or Epic Games Launcher found.\n" +
+                             "Please install the official Silver Palace Launcher or Epic Games.";
                 Console.Error.WriteLine(msg);
                 if (isTest)
                 {
@@ -367,17 +367,17 @@ namespace SilverPalaceReleaseLauncher
                 Console.WriteLine(summary);
                 if (guiPopup)
                 {
-                    MessageBox.Show(summary, "Silver Palace Release Launcher — Bereit!", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(summary, "Silver Palace Release Launcher — Ready!", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 return 0;
             }
             catch (Exception ex)
             {
-                string msg = "Autostart-Installation fehlgeschlagen: " + ex.Message;
+                string msg = "Autostart installation failed: " + ex.Message;
                 Console.Error.WriteLine(msg);
                 if (guiPopup)
                 {
-                    MessageBox.Show(msg, "Silver Palace Release Launcher — Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(msg, "Silver Palace Release Launcher — Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 return 1;
             }
@@ -387,7 +387,7 @@ namespace SilverPalaceReleaseLauncher
         {
             UninstallAutostart();
             ResetTriggered();
-            Console.WriteLine("Silver Palace Release Launcher Autostart wurde entfernt.");
+            Console.WriteLine("Silver Palace Release Launcher autostart removed.");
         }
 
         private static void CmdStatus(bool guiPopup)
@@ -405,11 +405,11 @@ namespace SilverPalaceReleaseLauncher
             DetectedLauncher found = DetectLauncher();
             if (found != null)
             {
-                Console.WriteLine("Erkannter Launcher: " + found.Describe());
+                Console.WriteLine("Detected launcher: " + found.Describe());
             }
             else
             {
-                Console.WriteLine("Kein Silver Palace Launcher oder Epic Games Launcher gefunden.");
+                Console.WriteLine("No Silver Palace Launcher or Epic Games Launcher found.");
             }
         }
 
@@ -420,49 +420,49 @@ namespace SilverPalaceReleaseLauncher
             if (now < ReleaseTimeUtc)
             {
                 TimeSpan diff = ReleaseTimeUtc - now;
-                countdown = string.Format("Noch {0} Tage, {1} Std., {2} Min. bis Release", diff.Days, diff.Hours, diff.Minutes);
+                countdown = string.Format("{0}d {1}h {2}m until release", diff.Days, diff.Hours, diff.Minutes);
             }
             else
             {
-                countdown = "Release-Zeitpunkt erreicht!";
+                countdown = "Release time reached!";
             }
 
             DetectedLauncher found = DetectLauncher();
             string launcherStr = found != null
                 ? found.Describe()
-                : "Noch nicht gefunden (wird am Release-Tag automatisch erneut gesucht)";
+                : "Not found yet (will re-scan automatically on release day)";
 
             StringBuilder sb = new StringBuilder();
             if (!string.IsNullOrEmpty(justInstalledPath))
             {
-                sb.AppendLine("Autostart erfolgreich eingerichtet!");
-                sb.AppendLine("Installiert unter: " + justInstalledPath);
+                sb.AppendLine("Autostart installed successfully!");
+                sb.AppendLine("Installed at: " + justInstalledPath);
                 sb.AppendLine();
             }
             sb.AppendLine("Silver Palace Global Release:");
-            sb.AppendLine("• 14. Dezember 2026 um 04:00 Uhr MEZ (11:00 UTC+8 / 03:00 UTC)");
+            sb.AppendLine("• Dec 14, 2026 at 11:00 UTC+8 (03:00 UTC / 04:00 CET)");
             sb.AppendLine("• Status: " + countdown);
-            sb.AppendLine("• Autostart aktiv: " + (IsAutostartInstalled() ? "Ja" : "Nein"));
-            sb.AppendLine("• Bereits abgespielt: " + (IsTriggered() ? "Ja" : "Nein"));
-            sb.AppendLine("• Erkannter Launcher: " + launcherStr);
+            sb.AppendLine("• Autostart enabled: " + (IsAutostartInstalled() ? "Yes" : "No"));
+            sb.AppendLine("• Already triggered: " + (IsTriggered() ? "Yes" : "No"));
+            sb.AppendLine("• Detected launcher: " + launcherStr);
             sb.AppendLine();
-            sb.Append("Tipp: Zum sofortigen Testen starte das Programm mit '--test'.");
+            sb.Append("Tip: Run with '--test' to preview fullscreen playback and launcher detection now.");
             return sb.ToString();
         }
 
         private static void PrintHelp()
         {
             Console.WriteLine("Silver Palace Release Launcher");
-            Console.WriteLine("Release: 14.12.2026 04:00 MEZ (11:00 UTC+8 / 03:00 UTC)");
+            Console.WriteLine("Global Release: Dec 14, 2026 11:00 UTC+8 (03:00 UTC / 04:00 CET)");
             Console.WriteLine();
-            Console.WriteLine("Optionen:");
-            Console.WriteLine("  --install     Installiert das Programm & aktiviert Autostart");
-            Console.WriteLine("  --uninstall   Entfernt Autostart");
-            Console.WriteLine("  --status      Zeigt Countdown, Autostart-Status & erkannten Launcher");
-            Console.WriteLine("  --detect      Prueft, ob Silver Palace / Epic Games installiert ist");
-            Console.WriteLine("  --test        Spielt das Intro jetzt Fullscreen ab & startet den Launcher");
-            Console.WriteLine("  --reset       Setzt den 'bereits abgespielt'-Status zurueck");
-            Console.WriteLine("  --autostart   Stiller Boot-Modus (wird automatisch beim PC-Start genutzt)");
+            Console.WriteLine("Options:");
+            Console.WriteLine("  --install     Install launcher and enable autostart");
+            Console.WriteLine("  --uninstall   Remove autostart");
+            Console.WriteLine("  --status      Show release countdown, autostart status & detected launcher");
+            Console.WriteLine("  --detect      Check installed Silver Palace / Epic Games launcher");
+            Console.WriteLine("  --test        Play fullscreen intro now and launch detected launcher");
+            Console.WriteLine("  --reset       Reset the 'already triggered' state");
+            Console.WriteLine("  --autostart   Silent boot mode (used automatically on startup)");
         }
 
         // =====================================================================
@@ -737,7 +737,7 @@ namespace SilverPalaceReleaseLauncher
                 {
                     return new DetectedLauncher
                     {
-                        Label = "Silver Palace Verknuepfung",
+                        Label = "Silver Palace Shortcut",
                         Target = shortcut
                     };
                 }

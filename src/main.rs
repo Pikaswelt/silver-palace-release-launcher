@@ -90,14 +90,14 @@ fn run_release_sequence(is_test: bool) {
     // 2. Immediately detect and launch Silver Palace (Standalone or Epic Games)
     match detector::detect_launcher() {
         Some(launcher) => {
-            println!("Starte Launcher: {}", launcher.describe());
+            println!("Launching: {}", launcher.describe());
             if let Err(e) = detector::launch_detected(&launcher) {
-                eprintln!("[Launcher] Fehler beim Starten: {e}");
+                eprintln!("[Launcher] Failed to start: {e}");
             }
         }
         None => {
-            let msg = "Kein Silver Palace Launcher und kein Epic Games Launcher gefunden.\n\
-                       Bitte installiere den Silver Palace Launcher (offizielle Website) oder Epic Games.";
+            let msg = "No Silver Palace Launcher or Epic Games Launcher found.\n\
+                       Please install the official Silver Palace Launcher or Epic Games.";
             eprintln!("[Launcher] {msg}");
             if is_test {
                 show_info_dialog("Silver Palace Release Launcher", msg);
@@ -112,14 +112,14 @@ fn cmd_install(gui_popup: bool) {
             let status_text = build_status_summary(Some(&installed_path));
             println!("{status_text}");
             if gui_popup {
-                show_info_dialog("Silver Palace Release Launcher — Bereit!", &status_text);
+                show_info_dialog("Silver Palace Release Launcher — Ready!", &status_text);
             }
         }
         Err(e) => {
-            let msg = format!("Autostart-Installation fehlgeschlagen: {e}");
+            let msg = format!("Autostart installation failed: {e}");
             eprintln!("{msg}");
             if gui_popup {
-                show_info_dialog("Silver Palace Release Launcher — Fehler", &msg);
+                show_info_dialog("Silver Palace Release Launcher — Error", &msg);
             }
             std::process::exit(1);
         }
@@ -129,7 +129,7 @@ fn cmd_install(gui_popup: bool) {
 fn cmd_uninstall() {
     let _ = autostart::uninstall_autostart();
     let _ = autostart::reset_triggered();
-    println!("Silver Palace Release Launcher Autostart wurde entfernt.");
+    println!("Silver Palace Release Launcher autostart removed.");
 }
 
 fn cmd_status(gui_popup: bool) {
@@ -142,16 +142,16 @@ fn cmd_status(gui_popup: bool) {
 
 fn cmd_detect() {
     match detector::detect_launcher() {
-        Some(found) => println!("Erkannter Launcher: {}", found.describe()),
-        None => println!("Kein Silver Palace Launcher oder Epic Games Launcher gefunden."),
+        Some(found) => println!("Detected launcher: {}", found.describe()),
+        None => println!("No Silver Palace Launcher or Epic Games Launcher found."),
     }
 }
 
 fn cmd_reset() {
     match autostart::reset_triggered() {
-        Ok(()) => println!("Trigger-Status zurückgesetzt. Das Intro startet wieder beim nächsten Boot nach Release."),
+        Ok(()) => println!("Trigger status reset. The intro will play on the next boot after release."),
         Err(e) => {
-            eprintln!("Fehler beim Zurücksetzen: {e}");
+            eprintln!("Failed to reset: {e}");
             std::process::exit(1);
         }
     }
@@ -163,7 +163,7 @@ fn build_status_summary(just_installed_path: Option<&std::path::Path>) -> String
     let triggered = autostart::is_triggered();
     let launcher_info = match detector::detect_launcher() {
         Some(l) => l.describe(),
-        None => "Noch nicht gefunden (wird am Release-Tag automatisch erneut gesucht)".to_string(),
+        None => "Not found yet (will re-scan automatically on release day)".to_string(),
     };
 
     let countdown = if now < RELEASE_TIMESTAMP_UTC {
@@ -171,13 +171,13 @@ fn build_status_summary(just_installed_path: Option<&std::path::Path>) -> String
         let days = diff / 86_400;
         let hours = (diff % 86_400) / 3_600;
         let mins = (diff % 3_600) / 60;
-        format!("Noch {days} Tage, {hours} Std., {mins} Min. bis Release")
+        format!("{days}d {hours}h {mins}m until release")
     } else {
-        "Release-Zeitpunkt erreicht!".to_string()
+        "Release time reached!".to_string()
     };
 
     let header = if let Some(p) = just_installed_path {
-        format!("Autostart erfolgreich eingerichtet!\nInstalliert unter: {}\n\n", p.display())
+        format!("Autostart installed successfully!\nInstalled at: {}\n\n", p.display())
     } else {
         String::new()
     };
@@ -185,29 +185,29 @@ fn build_status_summary(just_installed_path: Option<&std::path::Path>) -> String
     format!(
         "{header}\
          Silver Palace Global Release:\n\
-         • 14. Dezember 2026 um 04:00 Uhr MEZ (11:00 UTC+8 / 03:00 UTC)\n\
+         • Dec 14, 2026 at 11:00 UTC+8 (03:00 UTC / 04:00 CET)\n\
          • Status: {countdown}\n\
-         • Autostart aktiv: {}\n\
-         • Bereits abgespielt: {}\n\
-         • Erkannter Launcher: {launcher_info}\n\n\
-         Tipp: Zum sofortigen Testen starte das Programm mit '--test'.",
-        if autostart_ok { "Ja" } else { "Nein" },
-        if triggered { "Ja" } else { "Nein" },
+         • Autostart enabled: {}\n\
+         • Already triggered: {}\n\
+         • Detected launcher: {launcher_info}\n\n\
+         Tip: Run with '--test' to preview fullscreen playback and launcher detection now.",
+        if autostart_ok { "Yes" } else { "No" },
+        if triggered { "Yes" } else { "No" },
     )
 }
 
 fn print_help() {
     println!(
         "Silver Palace Release Launcher\n\
-         Release: 14.12.2026 04:00 MEZ (11:00 UTC+8 / 03:00 UTC)\n\n\
-         Optionen:\n\
-         \x20 --install     Installiert das Programm & aktiviert Autostart\n\
-         \x20 --uninstall   Entfernt Autostart\n\
-         \x20 --status      Zeigt Countdown, Autostart-Status & erkannten Launcher\n\
-         \x20 --detect      Prüft, ob Silver Palace / Epic Games installiert ist\n\
-         \x20 --test        Spielt das Intro jetzt Fullscreen ab & startet den Launcher\n\
-         \x20 --reset       Setzt den 'bereits abgespielt'-Status zurück\n\
-         \x20 --autostart   Stiller Boot-Modus (wird automatisch beim PC-Start genutzt)"
+         Global Release: Dec 14, 2026 11:00 UTC+8 (03:00 UTC / 04:00 CET)\n\n\
+         Options:\n\
+         \x20 --install     Install launcher and enable autostart\n\
+         \x20 --uninstall   Remove autostart\n\
+         \x20 --status      Show release countdown, autostart status & detected launcher\n\
+         \x20 --detect      Check installed Silver Palace / Epic Games launcher\n\
+         \x20 --test        Play fullscreen intro now and launch detected launcher\n\
+         \x20 --reset       Reset the 'already triggered' state\n\
+         \x20 --autostart   Silent boot mode (used automatically on startup)"
     );
 }
 

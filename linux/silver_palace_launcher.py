@@ -128,7 +128,7 @@ def detect_launcher():
 
 def play_fullscreen(video: Path):
     if not video.is_file():
-        print(f"[Video] Nicht gefunden: {video}", file=sys.stderr)
+        print(f"[Video] Not found: {video}", file=sys.stderr)
         return
     v = str(video)
     players = [
@@ -161,10 +161,10 @@ def run_sequence(is_test: bool):
     found = detect_launcher()
     if found:
         label, cmd = found
-        print(f"Starte Launcher: {label}")
+        print(f"Launching: {label}")
         subprocess.Popen(cmd, start_new_session=True)
     else:
-        print("Kein Silver Palace Launcher / Heroic / Lutris gefunden.", file=sys.stderr)
+        print("No Silver Palace Launcher / Heroic / Lutris found.", file=sys.stderr)
 
 
 def cmd_install():
@@ -193,7 +193,7 @@ def cmd_install():
         "X-GNOME-Autostart-enabled=true\n",
         encoding="utf-8",
     )
-    print(f"Autostart eingerichtet: {af}")
+    print(f"Autostart installed: {af}")
     cmd_status()
 
 
@@ -204,18 +204,18 @@ def cmd_status():
         d, rem = divmod(diff, 86400)
         h, rem = divmod(rem, 3600)
         m = rem // 60
-        countdown = f"Noch {d} Tage, {h} Std., {m} Min. bis Release"
+        countdown = f"{d}d {h}h {m}m until release"
     else:
-        countdown = "Release-Zeitpunkt erreicht!"
+        countdown = "Release time reached!"
     found = detect_launcher()
-    launcher_str = found[0] if found else "Noch nicht gefunden"
+    launcher_str = found[0] if found else "Not found yet"
     print(
         "Silver Palace Global Release:\n"
-        "• 14. Dezember 2026 um 04:00 Uhr MEZ (11:00 UTC+8 / 03:00 UTC)\n"
+        "• Dec 14, 2026 at 11:00 UTC+8 (03:00 UTC / 04:00 CET)\n"
         f"• Status: {countdown}\n"
-        f"• Autostart aktiv: {'Ja' if autostart_file().exists() else 'Nein'}\n"
-        f"• Bereits abgespielt: {'Ja' if triggered_flag().exists() else 'Nein'}\n"
-        f"• Erkannter Launcher: {launcher_str}"
+        f"• Autostart enabled: {'Yes' if autostart_file().exists() else 'No'}\n"
+        f"• Already triggered: {'Yes' if triggered_flag().exists() else 'No'}\n"
+        f"• Detected launcher: {launcher_str}"
     )
 
 
@@ -233,13 +233,13 @@ def main():
     elif mode == "--uninstall":
         autostart_file().unlink(missing_ok=True)
         triggered_flag().unlink(missing_ok=True)
-        print("Autostart entfernt.")
+        print("Autostart removed.")
     elif mode == "--detect":
         found = detect_launcher()
-        print(f"Erkannter Launcher: {found[0]}" if found else "Kein Launcher gefunden.")
+        print(f"Detected launcher: {found[0]}" if found else "No launcher found.")
     elif mode == "--reset":
         triggered_flag().unlink(missing_ok=True)
-        print("Trigger-Status zurückgesetzt.")
+        print("Trigger status reset.")
     else:
         cmd_status()
 

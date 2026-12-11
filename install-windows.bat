@@ -3,7 +3,7 @@ setlocal
 set "EXE=%~dp0silver-palace-launcher.exe"
 
 if not exist "%EXE%" (
-    echo Kompiliere silver-palace-launcher.exe...
+    echo Compiling silver-palace-launcher.exe...
     "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" ^
         /nologo /optimize+ /target:winexe ^
         /out:"%EXE%" ^
@@ -14,13 +14,13 @@ if not exist "%EXE%" (
         /reference:System.Xaml.dll ^
         "%~dp0windows\SilverPalaceLauncher.cs"
     if errorlevel 1 (
-        echo Fehler beim Kompilieren!
+        echo Build failed!
         pause
         exit /b 1
     )
 )
 
-echo Installiere Silver Palace Release Launcher in den Windows-Autostart...
+echo Installing Silver Palace Release Launcher into Windows autostart...
 "%EXE%" --install
 echo.
 pause

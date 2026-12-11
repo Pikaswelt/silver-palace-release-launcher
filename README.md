@@ -1,41 +1,42 @@
 # Silver Palace Release Launcher (Windows & Linux)
 
-Ein kleines, ressourcenschonendes Programm für **Windows** und **Linux**, das automatisch beim **ersten PC-Start nach dem offiziellen Silver Palace Release** dein Intro-Video (`Silver-Palace-Intro-Schwarz.mp4`) im **Borderless Fullscreen** abspielt und direkt danach den installierten **Silver Palace Launcher** (Standalone oder Epic Games / Heroic / Lutris) startet.
+A lightweight, cross-platform utility for **Windows** and **Linux** that automatically plays the Silver Palace intro video (`Silver-Palace-Intro-Schwarz.mp4`) in **borderless fullscreen** on your **first PC boot after the official Silver Palace global release**, and immediately launches your installed **Silver Palace Launcher** (Standalone or Epic Games / Heroic / Lutris).
 
-## Offizieller Release-Zeitpunkt
-- **Datum & Uhrzeit:** **14. Dezember 2026 um 04:00 Uhr MEZ (CET)** (`11:00 UTC+8` / `03:00 UTC`)
-- Vor diesem Zeitpunkt beendet sich das Programm beim PC-Start in <5 ms komplett unsichtbar (kein Fenster, keine CPU-Last).
-- Nach dem ersten erfolgreichen Abspielen am Release-Tag trägt es sich automatisch wieder aus dem Autostart aus.
+## Official Global Release Time
+- **Date & Time:** **December 14, 2026 at 11:00 UTC+8** (`03:00 UTC` / `04:00 CET` / `Dec 13 19:00 PST` / `22:00 EST`)
+- Before release time, the app exits silently in the background on boot (zero window flash, zero background resource usage).
+- After playing once on the first boot post-release, it automatically removes itself from autostart.
 
-## Automatische Launcher-Erkennung
+## Automatic Launcher Detection
+
 **Windows:**
-1. Offizieller **Silver Palace Standalone Launcher** (über Windows-Registry, Standard-Installationspfade auf `C:`–`H:` sowie Startmenü/Desktop-Verknüpfungen)
-2. **Epic Games Store Version** von Silver Palace (liest `C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests\*.item` aus und startet das Spiel direkt per `com.epicgames.launcher://apps/...?action=launch&silent=true`)
-3. Fallback: **Epic Games Launcher**, falls installiert
+1. Official **Silver Palace Standalone Launcher** (detected via Windows Registry, common install paths across drives `C:`–`H:`, and Start Menu/Desktop shortcuts)
+2. **Epic Games Store version** of Silver Palace (reads `C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests\*.item` and launches directly via `com.epicgames.launcher://apps/...?action=launch&silent=true`)
+3. Fallback: **Epic Games Launcher** if installed
 
 **Linux:**
-1. **Heroic Games Launcher / Legendary** (Epic Games nativ & Flatpak — startet Silver Palace direkt per `heroic://launch/legendary/...`)
+1. **Heroic Games Launcher / Legendary** (native & Flatpak — launches Silver Palace directly via `heroic://launch/legendary/...`)
 2. **Lutris** (`lutris:rungame/...`)
-3. `.desktop`-Verknüpfungen für Silver Palace
-4. Fallback: Heroic Games Launcher oder Lutris
+3. `.desktop` shortcuts matching Silver Palace
+4. Fallback: Heroic Games Launcher or Lutris
 
 ## Installation
 
 ### Windows
-- Doppelklick auf `install-windows.bat` (oder direkt `silver-palace-launcher.exe` ausführen).
-- Das Video ist direkt in die `.exe` eingebettet (~165 KB) — es wird nur eine einzige Datei benötigt!
+- Download `silver-palace-launcher.exe` from [Releases](https://github.com/Pikaswelt/silver-palace-release-launcher/releases/latest) or double-click `install-windows.bat`.
+- The intro video is embedded directly inside the single ~165 KB `.exe` — no extra files or runtime installs required.
 
 ### Linux
 ```bash
 chmod +x install-linux.sh
 ./install-linux.sh
 ```
-Falls `cargo` installiert ist, wird das native Rust-Binary gebaut; andernfalls wird automatisch die Python-3-Version eingerichtet. Für Fullscreen-Wiedergabe unter Linux wird `mpv`, `vlc` oder `ffplay` genutzt.
+If `cargo` is installed, it compiles the native Rust binary; otherwise it automatically installs the zero-dependency Python 3 version and registers XDG autostart. For fullscreen playback on Linux, `mpv`, `vlc`, or `ffplay` is used.
 
-## Befehle (Windows & Linux)
-- `--install` — Installiert das Programm und aktiviert den Autostart
-- `--uninstall` — Entfernt den Autostart
-- `--status` — Zeigt Countdown bis Release, Autostart-Status & erkannten Launcher
-- `--detect` — Prüft nur, welcher Launcher erkannt wird
-- `--test` — Spielt das Intro sofort im Fullscreen ab und startet den Launcher (ohne den Release-Trigger zu verbrauchen)
-- `--reset` — Setzt den "bereits abgespielt"-Status zurück
+## CLI Options (Windows & Linux)
+- `--install` — Installs the launcher and enables autostart
+- `--uninstall` — Removes autostart
+- `--status` — Displays countdown to release, autostart status, and detected launcher
+- `--detect` — Checks which Silver Palace / Epic Games launcher is installed
+- `--test` — Plays the fullscreen intro immediately and launches the detected launcher (without consuming the release trigger)
+- `--reset` — Resets the "already played" state
